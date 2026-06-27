@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/create/create",
+    "pages/box/box",
+    "pages/confirm/confirm",
+    "pages/execute/execute",
+    "pages/summary/summary"
+  ],
+  "window": {
+    "navigationBarTitleText": "卡片箱",
+    "navigationBarBackgroundColor": "#f8efe1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8efe1"
+  },
+  "style": "v2"
+}

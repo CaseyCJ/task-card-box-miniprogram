@@ -1,0 +1,124 @@
+<view class="page box-page bottom-safe">
+  <view class="soft-card box-header">
+    <view class="header-row">
+      <view>
+        <view class="box-title">{{box.name}}</view>
+        <view class="hero-summary">{{headerSummary}}</view>
+        <view class="box-subtitle">把大家的操心，先投进箱子里</view>
+      </view>
+      <button class="invite-mini" bindtap="inviteFriends">邀请朋友</button>
+    </view>
+  </view>
+
+  <view class="crate {{isBoxBouncing ? 'box-bounce' : ''}}">
+    <view class="crate-visual">
+      <view class="crate-lid">活动指令箱</view>
+      <view class="crate-body">
+        <view class="paper paper-one"></view>
+        <view class="paper paper-two"></view>
+        <view class="paper paper-three"></view>
+      </view>
+    </view>
+
+    <view class="crate-copy">箱子里有 {{cards.length}} 张卡片</view>
+    <view class="member-line">{{memberStatsLine}}</view>
+  </view>
+
+  <view class="fly-card" wx:if="{{isThrowingCard}}">
+    <view class="fly-title">{{flyCardTitle}}</view>
+  </view>
+
+  <view class="card-list-block">
+    <view class="list-head">
+      <view>
+        <view class="section-title">大家投进来的卡片</view>
+      </view>
+      <view class="count">{{cards.length}} 张</view>
+    </view>
+
+    <view class="card-stack" wx:if="{{cards.length}}">
+      <view class="task-card" wx:for="{{cards}}" wx:key="id">
+        <view class="card-order">#{{index + 1}}</view>
+        <view class="card-main">
+          <view class="card-head">
+            <view class="card-title">{{item.title}}</view>
+            <text class="type-tag type-{{item.typeKey}}">{{item.type}}</text>
+          </view>
+          <view class="card-meta">
+            <text>来自 {{item.creator}}</text>
+            <text>👍{{item.reactions.want}} 🔥{{item.reactions.important}} 🤔{{item.reactions.discuss}}</text>
+          </view>
+
+          <button class="expand-btn" data-id="{{item.id}}" bindtap="toggleCardDetail">{{expandedId === item.id ? '收起' : '展开'}}</button>
+
+          <view class="card-detail" wx:if="{{expandedId === item.id}}">
+            <view class="card-desc">{{item.desc}}</view>
+            <view class="detail-meta">
+              <text>建议：{{item.suggestTime}}</text>
+              <text wx:if="{{item.importantFlag}}">重要</text>
+            </view>
+            <view class="reaction-row">
+              <button class="reaction-btn" data-index="{{index}}" data-action="want" bindtap="reactCard">👍 想去 {{item.reactions.want}}</button>
+              <button class="reaction-btn" data-index="{{index}}" data-action="important" bindtap="reactCard">🔥 重要 {{item.reactions.important}}</button>
+              <button class="reaction-btn" data-index="{{index}}" data-action="discuss" bindtap="reactCard">🤔 待讨论 {{item.reactions.discuss}}</button>
+            </view>
+
+            <view class="edit-panel" wx:if="{{editingId === item.id}}">
+              <input class="input" value="{{editTitle}}" placeholder="卡片标题" bindinput="onEditTitleInput" />
+              <textarea class="textarea" value="{{editDesc}}" placeholder="卡片描述" bindinput="onEditDescInput"></textarea>
+              <view class="edit-actions">
+                <button class="tiny-btn plain-btn" bindtap="cancelEdit">取消</button>
+                <button class="tiny-btn primary-btn" data-index="{{index}}" bindtap="saveEdit">保存</button>
+              </view>
+            </view>
+
+            <view class="card-actions">
+              <button class="tiny-btn plain-btn" data-index="{{index}}" bindtap="moveUp" disabled="{{index === 0}}">上移</button>
+              <button class="tiny-btn plain-btn" data-index="{{index}}" bindtap="moveDown" disabled="{{index === cards.length - 1}}">下移</button>
+              <button class="tiny-btn plain-btn" data-index="{{index}}" bindtap="startEdit">编辑</button>
+              <button class="tiny-btn danger-btn" data-index="{{index}}" bindtap="deleteCard">删除</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>箱子还是空的，先投进第一张卡片吧。</view>
+  </view>
+
+  <view class="soft-card add-card" wx:if="{{showAddForm}}">
+    <view class="section-title">投一张卡片</view>
+    <view class="field">
+      <input class="input" value="{{newTitle}}" placeholder="比如：买水和零食" bindinput="onNewTitleInput" />
+    </view>
+    <view class="field">
+      <textarea class="textarea" value="{{newDesc}}" placeholder="可选，写一句提醒就行" bindinput="onNewDescInput"></textarea>
+    </view>
+    <button class="more-setting-btn" bindtap="toggleMoreSettings">{{showMoreSettings ? '收起设置' : '更多设置'}}</button>
+    <view class="more-settings" wx:if="{{showMoreSettings}}">
+      <view class="setting-label">卡片类型</view>
+      <view class="type-options">
+        <button
+          wx:for="{{cardTypes}}"
+          wx:key="*this"
+          class="type-option {{newType === item ? 'selected' : ''}}"
+          data-type="{{item}}"
+          bindtap="selectNewType"
+        >
+          {{item}}
+        </button>
+      </view>
+      <view class="setting-label">建议时间</view>
+      <input class="input" value="{{newSuggestTime}}" placeholder="比如：出发前" bindinput="onNewTimeInput" />
+      <button class="important-toggle {{newImportant ? 'selected' : ''}}" bindtap="toggleImportant">{{newImportant ? '已标为重要' : '是否重要'}}</button>
+    </view>
+    <button class="secondary-btn" bindtap="addCard">投进箱子</button>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="secondary-btn" bindtap="toggleAddForm">投一张卡片</button>
+    <button class="primary-btn" bindtap="goConfirm">一起理顺序</button>
+  </view>
+
+  <view class="version-mark">Demo v1.2｜简洁互动版</view>
+</view>

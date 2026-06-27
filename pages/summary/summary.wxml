@@ -1,0 +1,54 @@
+<view class="page summary-page bottom-safe">
+  <view class="soft-card summary-hero">
+    <view class="seal">卡片箱已封存</view>
+    <view class="summary-title">{{box.name}}</view>
+    <view class="summary-status">{{summaryLine}}</view>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card">
+      <view class="stat-number">{{totalCount}}</view>
+      <view class="stat-label">投递 {{totalCount}} 张</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{completedCount}}</view>
+      <view class="stat-label">完成 {{completedCount}} 张</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{tempCount}}</view>
+      <view class="stat-label">临时新增 {{tempCount}} 张</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{participantCount}}</view>
+      <view class="stat-label">参与 {{participantCount}} 人</view>
+    </view>
+  </view>
+
+  <view class="soft-card achievement-list">
+    <view class="section-title">本次活动成就</view>
+    <view class="achievement-item">
+      <text class="achievement-icon">🏆</text>
+      <text>最佳操心王：{{bestWorryKing}}</text>
+    </view>
+    <view class="achievement-item">
+      <text class="achievement-icon">✅</text>
+      <text>最积极打卡：{{activeChecker}}</text>
+    </view>
+  </view>
+
+  <view class="soft-card completed-list">
+    <view class="section-title">已完成指令列表</view>
+    <view class="complete-item" wx:for="{{completedCards}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleCompletedDetail">
+      <view class="complete-no">{{index + 1}}</view>
+      <view>
+        <view class="complete-title">{{item.title}}</view>
+        <view class="complete-desc" wx:if="{{expandedId === item.id}}">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="summary-actions">
+    <button class="primary-btn" bindtap="copySummary">复制活动总结</button>
+    <button class="plain-btn" bindtap="backHome">返回首页</button>
+  </view>
+</view>

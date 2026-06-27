@@ -1,0 +1,14 @@
+{
+  "name": "task-card-box-miniprogram",
+  "version": "1.0.0",
+  "description": "AI Coding demo: 多人协同任务执行卡片箱微信小程序",
+  "author": "CaseyCJ",
+  "private": true,
+  "scripts": {
+    "upload": "node scripts/upload.js"
+  },
+  "dependencies": {
+    "dotenv": "latest",
+    "miniprogram-ci": "latest"
+  }
+}

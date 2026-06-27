@@ -1,0 +1,137 @@
+.index-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  min-height: 360rpx;
+  background: linear-gradient(135deg, #fff7e8 0%, #ffffff 58%, #eaf4ff 100%);
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  content: '';
+  width: 180rpx;
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 191, 86, 0.35);
+  transform: rotate(-8deg);
+}
+
+.hero::before {
+  top: 52rpx;
+  right: -28rpx;
+}
+
+.hero::after {
+  right: 48rpx;
+  bottom: 44rpx;
+  background: rgba(47, 125, 225, 0.16);
+}
+
+.box-mark {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 148rpx;
+  height: 148rpx;
+  border: 6rpx solid #7b5431;
+  border-radius: 24rpx;
+  color: #7b5431;
+  background: #ffd88c;
+  font-size: 58rpx;
+  font-weight: 900;
+  box-shadow: 12rpx 12rpx 0 rgba(123, 84, 49, 0.12);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  color: #26333d;
+  font-size: 64rpx;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin-top: 18rpx;
+  color: #d36c1f;
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.desc {
+  margin-top: 16rpx;
+  color: #6f6558;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.scene-section {
+  margin-top: 8rpx;
+}
+
+.scene-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.scene-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 26rpx rgba(80, 58, 31, 0.06);
+}
+
+.scene-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  color: #2f5f8f;
+  background: #e8f2ff;
+  font-weight: 900;
+}
+
+.scene-title {
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.scene-desc {
+  margin-top: 8rpx;
+  color: #7a6d5c;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+
+.version-mark {
+  color: #9a8c78;
+  font-size: 22rpx;
+  text-align: center;
+}

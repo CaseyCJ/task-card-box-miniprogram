@@ -1,0 +1,88 @@
+<view class="page execute-page bottom-safe">
+  <view class="execute-header">
+    <view>
+      <view class="eyebrow">当前指令 {{displayIndex}} / {{totalCount}}</view>
+      <view class="execute-title">{{box.name}}</view>
+    </view>
+    <view class="progress-text">跟着走</view>
+  </view>
+
+  <view class="progress-track">
+    <view class="progress-bar" style="width: {{progressPercent}}%;"></view>
+  </view>
+
+  <view class="pop-zone {{isBoxOpening ? 'box-open' : ''}}">
+    <view class="pop-crate">
+      <view class="pop-lid"></view>
+      <view class="pop-body">箱</view>
+    </view>
+    <view class="pop-text">箱子吐出了当前指令</view>
+  </view>
+
+  <view class="current-card {{isCardPopping ? 'card-pop' : ''}}" wx:if="{{currentCard}}">
+    <view class="current-title">现在要做：{{currentCard.title}}</view>
+    <view class="current-desc">描述：{{currentCard.desc}}</view>
+    <view class="current-meta">
+      <text class="type-tag type-{{currentCard.typeKey}}">{{currentCard.type}}</text>
+      <text>来自：{{currentCard.creator}}</text>
+      <text>👍 {{currentCard.reactions.want}}｜🔥 {{currentCard.reactions.important}}｜🤔 {{currentCard.reactions.discuss}}</text>
+      <text wx:if="{{currentCard.isTemp}}">临时新增</text>
+    </view>
+
+    <view class="checkin-panel">
+      <view class="checkin-title">成员打卡</view>
+      <view class="checkin-grid">
+        <view class="checkin-member {{item.done ? 'done' : ''}}" wx:for="{{memberCheckins}}" wx:key="name">
+          <text class="checkin-name">{{item.name}}</text>
+          <text class="checkin-state">{{item.done ? '✅' : '⏳'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>所有卡片都完成了，准备封存这次活动。</view>
+
+  <view class="temp-form soft-card" wx:if="{{showTempForm}}">
+    <view class="section-title">临时加一张指令</view>
+    <input class="input" value="{{tempTitle}}" placeholder="临时要做的事情" bindinput="onTempTitleInput" />
+    <textarea class="textarea" value="{{tempDesc}}" placeholder="补充描述" bindinput="onTempDescInput"></textarea>
+    <view class="type-options">
+      <button
+        wx:for="{{cardTypes}}"
+        wx:key="*this"
+        class="type-option {{tempType === item ? 'selected' : ''}}"
+        data-type="{{item}}"
+        bindtap="selectTempType"
+      >
+        {{item}}
+      </button>
+    </view>
+    <view class="temp-actions">
+      <button class="plain-btn" bindtap="cancelTempCard">取消</button>
+      <button class="secondary-btn" bindtap="saveTempCard">插到当前指令之后</button>
+    </view>
+  </view>
+
+  <view class="all-list soft-card" wx:if="{{showAllCards}}">
+    <view class="all-head">
+      <view class="section-title">全部指令</view>
+      <button class="tiny-btn plain-btn" bindtap="toggleAllCards">收起</button>
+    </view>
+    <view class="mini-card" wx:for="{{cards}}" wx:key="id">
+      <text class="mini-status {{item.completed ? 'done' : ''}}">{{item.completed ? '已完成' : '未完成'}}</text>
+      <text class="mini-title">{{index + 1}}. {{item.title}}</text>
+    </view>
+  </view>
+
+  <view class="execute-actions">
+    <view class="main-action-row">
+      <button class="primary-btn" bindtap="checkMeIn" disabled="{{!currentCard}}">我完成了</button>
+      <button class="primary-btn next-btn" bindtap="nextInstruction" disabled="{{!currentCard}}">下一张指令</button>
+    </view>
+    <view class="minor-action-row">
+      <button class="secondary-btn" bindtap="remindMembers" disabled="{{!currentCard}}">提醒大家</button>
+      <button class="plain-btn" bindtap="showTempCardForm">临时加一张</button>
+    </view>
+    <button class="ghost-btn" bindtap="toggleAllCards">查看全部指令</button>
+  </view>
+</view>

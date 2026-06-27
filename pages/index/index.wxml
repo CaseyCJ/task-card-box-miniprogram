@@ -1,0 +1,32 @@
+<view class="page index-page bottom-safe">
+  <view class="hero soft-card">
+    <view class="box-mark">箱</view>
+    <view class="hero-copy">
+      <view class="title">卡片箱</view>
+      <view class="subtitle">把操心变成一张张任务卡片</view>
+      <view class="desc">适合朋友出游、短途旅行、聚会和小组协作</view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="primary-btn" bindtap="goCreate">新建卡片箱</button>
+    <button class="secondary-btn" bindtap="joinDemo">加入示例卡片箱</button>
+  </view>
+
+  <view class="scene-section">
+    <view class="section-title">常用场景</view>
+    <view class="section-subtitle">把群聊里的提醒、路线和分工收进同一个箱子。</view>
+
+    <view class="scene-list">
+      <view class="scene-card" wx:for="{{scenes}}" wx:key="title">
+        <view class="scene-icon">{{item.icon}}</view>
+        <view>
+          <view class="scene-title">{{item.title}}</view>
+          <view class="scene-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="version-mark">Demo v1.2｜简洁互动版</view>
+</view>

@@ -1,0 +1,149 @@
+.summary-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.summary-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 286rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fff3d7 100%);
+}
+
+.summary-hero::after {
+  position: absolute;
+  right: -40rpx;
+  bottom: 34rpx;
+  width: 220rpx;
+  height: 48rpx;
+  border-radius: 999rpx;
+  background: rgba(47, 125, 225, 0.14);
+  content: '';
+  transform: rotate(-14deg);
+}
+
+.seal {
+  display: inline-flex;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  color: #0e6b61;
+  background: #dff6ed;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.summary-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 34rpx;
+  font-size: 42rpx;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.summary-status {
+  position: relative;
+  z-index: 1;
+  margin-top: 16rpx;
+  color: #7a6d5c;
+  font-size: 27rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.stat-card {
+  padding: 26rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 24rpx rgba(82, 58, 32, 0.06);
+}
+
+.stat-number {
+  color: #2f7de1;
+  font-size: 46rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat-label {
+  margin-top: 14rpx;
+  color: #7a6d5c;
+  font-size: 24rpx;
+  line-height: 1.35;
+}
+
+.achievement-list {
+  background: #ffffff;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 20rpx 0;
+  border-top: 1rpx solid rgba(92, 73, 47, 0.12);
+  color: #5b4a38;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.achievement-item:first-of-type {
+  margin-top: 16rpx;
+}
+
+.achievement-icon {
+  flex: 0 0 auto;
+  font-size: 30rpx;
+}
+
+.completed-list {
+  background: #ffffff;
+}
+
+.complete-item {
+  display: flex;
+  gap: 18rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid rgba(92, 73, 47, 0.12);
+}
+
+.complete-item:first-of-type {
+  margin-top: 14rpx;
+}
+
+.complete-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 54rpx;
+  height: 54rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: #f5a542;
+  font-weight: 900;
+}
+
+.complete-title {
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.complete-desc {
+  margin-top: 8rpx;
+  color: #7a6d5c;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.summary-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16rpx;
+}

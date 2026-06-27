@@ -1,0 +1,53 @@
+<view class="page confirm-page bottom-safe">
+  <view class="soft-card confirm-header">
+    <view class="section-title">一起理顺序</view>
+    <view class="section-subtitle">把卡片排成活动当天的执行路线</view>
+  </view>
+
+  <view class="soft-card adventure-box {{isShaking ? 'shake-active' : ''}}">
+    <view class="adventure-title">不想纠结顺序？</view>
+    <view class="adventure-desc">摇一摇，先生成一条探险路线</view>
+    <button class="secondary-btn shake-btn" bindtap="shakeAdventureOrder">🎲 摇一摇</button>
+    <view class="generating" wx:if="{{isGenerating}}">正在生成探险路线...</view>
+
+    <view class="adventure-result" wx:if="{{showAdventureResult}}">
+      <view class="result-title">生成了一条探险路线 ✨</view>
+      <view class="result-copy">准备事项在前，路线体验在中间，拍照和吃饭放后面。你可以直接采用，也可以继续微调。</view>
+      <view class="result-actions">
+        <button class="primary-btn" bindtap="acceptAdventureOrder">就用它</button>
+        <button class="plain-btn" bindtap="tweakAdventureOrder">再微调</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="timeline">
+    <view class="timeline-card" wx:for="{{cards}}" wx:key="id">
+      <view class="step-no">第 {{index + 1}} 张</view>
+      <view class="step-content">
+        <view class="step-top">
+          <view class="step-title">{{item.title}}</view>
+          <text class="type-tag type-{{item.typeKey}}">{{item.type}}</text>
+        </view>
+        <view class="step-meta">
+          <text>👍{{item.reactions.want}} 🔥{{item.reactions.important}} 🤔{{item.reactions.discuss}}</text>
+        </view>
+        <button class="expand-btn" data-id="{{item.id}}" bindtap="toggleStepDetail">{{expandedId === item.id ? '收起' : '展开'}}</button>
+        <view class="step-detail" wx:if="{{expandedId === item.id}}">
+          <view class="step-desc">{{item.desc}}</view>
+          <view class="step-meta">
+            <text>来自 {{item.creator}}</text>
+          </view>
+          <view class="step-actions">
+            <button class="tiny-btn plain-btn" data-index="{{index}}" bindtap="moveUp" disabled="{{index === 0}}">上移</button>
+            <button class="tiny-btn plain-btn" data-index="{{index}}" bindtap="moveDown" disabled="{{index === cards.length - 1}}">下移</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-actions">
+    <button class="plain-btn" bindtap="backToBox">返回投卡</button>
+    <button class="primary-btn" bindtap="goExecute">确认顺序，开始执行</button>
+  </view>
+</view>

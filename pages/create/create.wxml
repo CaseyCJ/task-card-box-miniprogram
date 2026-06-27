@@ -1,0 +1,37 @@
+<view class="page create-page bottom-safe">
+  <view class="soft-card header-card">
+    <view class="section-title">新建卡片箱</view>
+    <view class="section-subtitle">先给这次共同活动起个名字，再把默认小队带进箱子。</view>
+  </view>
+
+  <view class="form-block soft-card">
+    <view class="field">
+      <view class="label">活动名称</view>
+      <input class="input" value="{{activityName}}" placeholder="输入活动名称" bindinput="onNameInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">活动场景</view>
+      <view class="scene-options">
+        <button
+          wx:for="{{sceneOptions}}"
+          wx:key="*this"
+          class="scene-option {{selectedScene === item ? 'selected' : ''}}"
+          data-scene="{{item}}"
+          bindtap="selectScene"
+        >
+          {{item}}
+        </button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">默认参与者</view>
+      <view class="participant-list">
+        <text class="pill" wx:for="{{participants}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary-btn create-btn" bindtap="createBox">创建卡片箱</button>
+</view>
